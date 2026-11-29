@@ -36,6 +36,8 @@ namespace RestaurantInventory.Services
             ClassifyRecipes();
         }
 
+      
+
         public void ClassifyRecipes()
         {
             AvailableRecipes = new List<Recipe>();
@@ -81,8 +83,9 @@ namespace RestaurantInventory.Services
 
                 decimal missingAmount = Math.Max(0, sri.IngredientAmount - fi.Weight);
 
-                ingredientsToReturn.Add(new RecipeIngredientExtendedVM(fi.Id, fi.IngredientName, 
-                    sri.IngredientAmount, missingAmount));
+                ingredientsToReturn.Add(new RecipeIngredientExtendedVM(fi.Id, 
+                    fi.IngredientName, sri.IngredientAmount, missingAmount, fi.KcalPer100g, fi.Price));
+
             }
 
             return ingredientsToReturn;

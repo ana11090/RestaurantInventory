@@ -19,5 +19,7 @@ namespace DomainModel.Model
             IngredientId = ingredientId;
             IngredientAmount = amount;
         }
+
+        public RecipeIngedient() { }
     }
 }

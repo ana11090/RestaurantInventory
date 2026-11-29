@@ -1,5 +1,6 @@
 ﻿using DomainModel.Model;
 using Microsoft.Extensions.DependencyInjection;
+using RestaurantInventory.Helpers;
 using RestaurantInventory.Services;
 using RestaurantInventory.ViewModels;
 using System;
@@ -23,12 +24,40 @@ namespace RestaurantInventory.UI
             _serviceProvider = serviceProvider;
 
             _foodManagerCache = _serviceProvider.GetRequiredService<FoodManagerCache>();
+            recipesLBX.OnSelectedItemChange += OnSelectedRecipeChanged;
+
 
         }
 
-        private async void FoodManagerForm_Load(object sender, EventArgs e)
+        private async void FoodManagmentForm_Load(object sender, EventArgs e)
         {
             await _foodManagerCache.RefreshData();
+        }
+
+        private void OnSelectedRecipeChanged(ListBoxItemVM selectedItem)
+        {
+            Recipe selectedRecipe = (Recipe)selectedItem.Item;
+            var ingredients = _foodManagerCache.GetIngredients(selectedRecipe.Id);
+            List<ListBoxItemVM> dataSource = new List<ListBoxItemVM>();
+
+            decimal totalKcal = 0;
+            decimal totalPrice = 0;
+
+            foreach (RecipeIngredientExtendedVM ingredient in ingredients)
+            {
+                ListBoxItemVM item = new ListBoxItemVM(ingredient, ingredient.NameWithMissingAmount);
+                dataSource.Add(item);
+
+                totalKcal += (ingredient.KcalPer100g / 100) * ingredient.Amount;
+                totalPrice += (ingredient.PricePer100g / 100) * ingredient.Amount;
+            }
+            customListBoxIngredients.SetDataSource(dataSource);
+
+            txtDescription.Text = selectedRecipe.RecipeDescription;
+            if (selectedRecipe.RecipeImage != null)
+                picBoxRecipeImage.Image = ImageHelper.ConvertFromDbImage(selectedRecipe.RecipeImage);
+            else
+                picBoxRecipeImage.Image = ImageHelper.PlaceholderImage;
         }
 
         private void AvailableBtn_Click(object sender, EventArgs e)
@@ -51,7 +80,7 @@ namespace RestaurantInventory.UI
                 dataSource.Add(item);
             }
             recipesLBX.SetDataSource(dataSource);
-        } 
+        }
 
 
         private void leftPanel_Paint(object sender, PaintEventArgs e)
@@ -63,5 +92,6 @@ namespace RestaurantInventory.UI
         {
 
         }
+         
     }
 }

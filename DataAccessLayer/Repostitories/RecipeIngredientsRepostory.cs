@@ -103,7 +103,7 @@ namespace DataAccessLayer.Repostitories
         {
             try
             {
-                string query = "select * from RecipeIngredients";
+                string query = "select Id, RecipeId, IngredientId, Amount as IngredientAmount from RecipeIngredients";
 
                 using (IDbConnection connection = new SqlConnection(ConnectionHelper.GetConnectionStringSettings))
                 {

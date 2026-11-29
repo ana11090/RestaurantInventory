@@ -1,9 +1,10 @@
 using DataAccessLayer;
 using DataAccessLayer.Contracts;
 using DataAccessLayer.Repostitories;
+using Microsoft.Extensions.DependencyInjection;
+using RestaurantInventory.Services;
 using RestaurantInventory.UI;
 using System.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace RestaurantInventory
 {
@@ -53,7 +54,7 @@ namespace RestaurantInventory
             services.AddTransient<RecipeTypesForm>();
             services.AddTransient<RecipeIngredientsForm>();
             services.AddTransient<FoodManagmentForm>();
-
+            services.AddTransient<FoodManagerCache>();
             return services;
 
         }

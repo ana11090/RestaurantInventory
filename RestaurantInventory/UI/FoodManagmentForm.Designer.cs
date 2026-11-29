@@ -41,8 +41,8 @@
             label2 = new Label();
             label1 = new Label();
             lbIngredients = new Label();
-            customListBox3 = new RestaurantInventory.CustomUserControlers.CustomListBox();
-            customListBox2 = new RestaurantInventory.CustomUserControlers.CustomListBox();
+            customListBoxIngredients = new RestaurantInventory.CustomUserControlers.CustomListBox();
+            txtDescription = new RichTextBox();
             leftPanel.SuspendLayout();
             rightPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBoxRecipeImage).BeginInit();
@@ -96,6 +96,7 @@
             btnUnavaliable.TabIndex = 1;
             btnUnavaliable.Text = "Unavaliable";
             btnUnavaliable.UseVisualStyleBackColor = true;
+            btnUnavaliable.Click += UnavailableBtn_Click;
             // 
             // btnAvailiable
             // 
@@ -105,17 +106,18 @@
             btnAvailiable.TabIndex = 0;
             btnAvailiable.Text = "Avaliable";
             btnAvailiable.UseVisualStyleBackColor = true;
+            btnAvailiable.Click += AvailableBtn_Click;
             // 
             // rightPanel
             // 
+            rightPanel.Controls.Add(txtDescription);
             rightPanel.Controls.Add(picBoxRecipeImage);
             rightPanel.Controls.Add(lbTotalPice);
             rightPanel.Controls.Add(lbTotalCalories);
             rightPanel.Controls.Add(label2);
             rightPanel.Controls.Add(label1);
             rightPanel.Controls.Add(lbIngredients);
-            rightPanel.Controls.Add(customListBox3);
-            rightPanel.Controls.Add(customListBox2);
+            rightPanel.Controls.Add(customListBoxIngredients);
             rightPanel.Dock = DockStyle.Right;
             rightPanel.Location = new Point(324, 0);
             rightPanel.Name = "rightPanel";
@@ -176,19 +178,20 @@
             lbIngredients.TabIndex = 2;
             lbIngredients.Text = "Ingredients:";
             // 
-            // customListBox3
+            // customListBoxIngredients
             // 
-            customListBox3.Location = new Point(22, 220);
-            customListBox3.Name = "customListBox3";
-            customListBox3.Size = new Size(287, 174);
-            customListBox3.TabIndex = 1;
+            customListBoxIngredients.Location = new Point(22, 50);
+            customListBoxIngredients.Name = "customListBoxIngredients";
+            customListBoxIngredients.Size = new Size(287, 161);
+            customListBoxIngredients.TabIndex = 0;
             // 
-            // customListBox2
+            // txtDescription
             // 
-            customListBox2.Location = new Point(22, 50);
-            customListBox2.Name = "customListBox2";
-            customListBox2.Size = new Size(287, 161);
-            customListBox2.TabIndex = 0;
+            txtDescription.Location = new Point(22, 217);
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(287, 184);
+            txtDescription.TabIndex = 8;
+            txtDescription.Text = "";
             // 
             // FoodManagmentForm
             // 
@@ -201,6 +204,7 @@
             Margin = new Padding(4, 3, 4, 3);
             Name = "FoodManagmentForm";
             Text = "FoodManagmentForm";
+            Load += FoodManagmentForm_Load;
             leftPanel.ResumeLayout(false);
             rightPanel.ResumeLayout(false);
             rightPanel.PerformLayout();
@@ -220,10 +224,10 @@
         private Label label2;
         private Label label1;
         private Label lbIngredients;
-        private CustomUserControlers.CustomListBox customListBox3;
-        private CustomUserControlers.CustomListBox customListBox2;
+        private CustomUserControlers.CustomListBox customListBoxIngredients;
         private PictureBox picBoxRecipeImage;
         private Label lbTotalPice;
         private Label lbTotalCalories;
+        private RichTextBox txtDescription;
     }
 }
