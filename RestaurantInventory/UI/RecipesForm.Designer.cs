@@ -54,7 +54,7 @@
             dgvIngredients.Margin = new Padding(2, 3, 2, 3);
             dgvIngredients.Name = "dgvIngredients";
             dgvIngredients.RowHeadersWidth = 51;
-            dgvIngredients.Size = new Size(594, 473);
+            dgvIngredients.Size = new Size(653, 473);
             dgvIngredients.TabIndex = 0;
             dgvIngredients.CellClick += dgvIngredients_CellClick;
             dgvIngredients.CellContentClick += dgvIngredients_CellContentClick;
@@ -62,7 +62,7 @@
             // lbName
             // 
             lbName.AutoSize = true;
-            lbName.Location = new Point(642, 70);
+            lbName.Location = new Point(684, 70);
             lbName.Margin = new Padding(2, 0, 2, 0);
             lbName.Name = "lbName";
             lbName.Size = new Size(64, 28);
@@ -72,7 +72,7 @@
             // lbType
             // 
             lbType.AutoSize = true;
-            lbType.Location = new Point(642, 117);
+            lbType.Location = new Point(684, 117);
             lbType.Margin = new Padding(2, 0, 2, 0);
             lbType.Name = "lbType";
             lbType.Size = new Size(53, 28);
@@ -82,7 +82,7 @@
             // lbDescription
             // 
             lbDescription.AutoSize = true;
-            lbDescription.Location = new Point(642, 169);
+            lbDescription.Location = new Point(684, 169);
             lbDescription.Margin = new Padding(2, 0, 2, 0);
             lbDescription.Name = "lbDescription";
             lbDescription.Size = new Size(112, 28);
@@ -92,7 +92,7 @@
             // lbImage
             // 
             lbImage.AutoSize = true;
-            lbImage.Location = new Point(640, 274);
+            lbImage.Location = new Point(682, 274);
             lbImage.Margin = new Padding(2, 0, 2, 0);
             lbImage.Name = "lbImage";
             lbImage.Size = new Size(66, 28);
@@ -105,13 +105,13 @@
             cmbRecipeFilter.Location = new Point(9, 22);
             cmbRecipeFilter.Margin = new Padding(2, 3, 2, 3);
             cmbRecipeFilter.Name = "cmbRecipeFilter";
-            cmbRecipeFilter.Size = new Size(594, 36);
+            cmbRecipeFilter.Size = new Size(653, 36);
             cmbRecipeFilter.TabIndex = 5;
             // 
             // cmbTypeRecipe
             // 
             cmbTypeRecipe.FormattingEnabled = true;
-            cmbTypeRecipe.Location = new Point(764, 113);
+            cmbTypeRecipe.Location = new Point(806, 113);
             cmbTypeRecipe.Margin = new Padding(2, 3, 2, 3);
             cmbTypeRecipe.Name = "cmbTypeRecipe";
             cmbTypeRecipe.Size = new Size(111, 36);
@@ -119,7 +119,7 @@
             // 
             // picImage
             // 
-            picImage.Location = new Point(761, 274);
+            picImage.Location = new Point(803, 274);
             picImage.Margin = new Padding(2, 3, 2, 3);
             picImage.Name = "picImage";
             picImage.Size = new Size(230, 128);
@@ -129,7 +129,7 @@
             // 
             // rtbDecriptionRecipe
             // 
-            rtbDecriptionRecipe.Location = new Point(761, 155);
+            rtbDecriptionRecipe.Location = new Point(803, 155);
             rtbDecriptionRecipe.Margin = new Padding(2, 3, 2, 3);
             rtbDecriptionRecipe.Name = "rtbDecriptionRecipe";
             rtbDecriptionRecipe.Size = new Size(237, 102);
@@ -138,14 +138,14 @@
             // 
             // txtNameRecipe
             // 
-            txtNameRecipe.Location = new Point(761, 64);
+            txtNameRecipe.Location = new Point(803, 64);
             txtNameRecipe.Name = "txtNameRecipe";
             txtNameRecipe.Size = new Size(230, 34);
             txtNameRecipe.TabIndex = 9;
             // 
             // btnAddRecipe
             // 
-            btnAddRecipe.Location = new Point(642, 412);
+            btnAddRecipe.Location = new Point(684, 412);
             btnAddRecipe.Name = "btnAddRecipe";
             btnAddRecipe.Size = new Size(349, 42);
             btnAddRecipe.TabIndex = 10;
@@ -155,7 +155,7 @@
             // 
             // btnRecipeIngredients
             // 
-            btnRecipeIngredients.Location = new Point(642, 460);
+            btnRecipeIngredients.Location = new Point(684, 460);
             btnRecipeIngredients.Name = "btnRecipeIngredients";
             btnRecipeIngredients.Size = new Size(349, 42);
             btnRecipeIngredients.TabIndex = 11;
@@ -164,7 +164,7 @@
             // 
             // btnClearAllFields
             // 
-            btnClearAllFields.Location = new Point(640, 508);
+            btnClearAllFields.Location = new Point(682, 508);
             btnClearAllFields.Name = "btnClearAllFields";
             btnClearAllFields.Size = new Size(349, 42);
             btnClearAllFields.TabIndex = 12;
@@ -174,7 +174,7 @@
             // 
             // btnAddRecipeType
             // 
-            btnAddRecipeType.Location = new Point(895, 113);
+            btnAddRecipeType.Location = new Point(937, 113);
             btnAddRecipeType.Name = "btnAddRecipeType";
             btnAddRecipeType.Size = new Size(94, 33);
             btnAddRecipeType.TabIndex = 13;
@@ -184,7 +184,7 @@
             // 
             // btnEditRecipe
             // 
-            btnEditRecipe.Location = new Point(642, 412);
+            btnEditRecipe.Location = new Point(684, 412);
             btnEditRecipe.Name = "btnEditRecipe";
             btnEditRecipe.Size = new Size(349, 42);
             btnEditRecipe.TabIndex = 14;
@@ -196,7 +196,7 @@
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1012, 555);
+            ClientSize = new Size(1056, 556);
             Controls.Add(btnEditRecipe);
             Controls.Add(btnAddRecipeType);
             Controls.Add(btnClearAllFields);

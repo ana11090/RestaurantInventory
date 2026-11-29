@@ -13,5 +13,6 @@ namespace DataAccessLayer.Contracts
         public Task<List<RecipeWithType>> GetRecipes(); 
         public Task DeleteRecipe(int Id);
         public Task EditRecipe(Recipe recipe);
+        public Task<List<Recipe>> GetAllRecipes();
     }
 }

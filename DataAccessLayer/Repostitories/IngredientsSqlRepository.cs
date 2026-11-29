@@ -114,7 +114,7 @@ namespace DataAccessLayer
 
                 //string query = $"detele from Ingredients where id={ingredient.Id}";
                 string query = $"delete from Ingredients where id=@Id";
-                using (IDbConnection connection = new System.Data.SqlClient.SqlConnection(connectionString))
+                using (IDbConnection connection = new SqlConnection(connectionString))
                 {
 
                     await connection.ExecuteAsync(query, ingredient);

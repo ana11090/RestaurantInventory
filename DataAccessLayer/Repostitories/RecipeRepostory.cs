@@ -108,5 +108,17 @@ namespace DataAccessLayer.Repostitories
             }
 
         }
+
+        public async Task<List<Recipe>> GetAllRecipes()
+        {
+            string query = @"select id as Id, name as RecipeName, description as RecipeDescription,
+                     image as RecipeImage, recipeTypeId as RecipeTypeId
+                     from Recipes";
+
+            using (IDbConnection connection = new SqlConnection(ConnectionHelper.GetConnectionStringSettings))
+            {
+                return (await connection.QueryAsync<Recipe>(query)).ToList();
+            }
+        }
     }
 }

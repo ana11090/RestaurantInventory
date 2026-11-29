@@ -37,7 +37,7 @@ namespace RestaurantInventory.UI
             InitializeComponent();
             _recipeRepostorycs = recipeRepostorycs;
             _recipeTypeRepostorycs = recipeTypeRepostorycs;
-            _serviceProvider = serviceProvider;
+            _serviceProvider = serviceProvider; //sends in its dependencies automatically
 
             _recipeRepostorycs.OnError += OnErrorOcured;
 
@@ -68,16 +68,16 @@ namespace RestaurantInventory.UI
                 cmbRecipeFilter.SelectedIndex = indexToSelect + 1;
             }
 
-            if (previouslySelectedRecipeType != null && previouslySelectedRecipeType.Id!= 0)
+            if (previouslySelectedRecipeType != null && previouslySelectedRecipeType.Id != 0)
             {
-               int indexToSelect = FindRecipeTypeIndex(previouslySelectedRecipeType.Id);
+                int indexToSelect = FindRecipeTypeIndex(previouslySelectedRecipeType.Id);
                 cmbTypeRecipe.SelectedIndex = indexToSelect;
             }
         }
         private async Task RefreshRecipesCache()
         {
             //dgvIngredients.DataSource = await _recipeRepostorycs.GetRecipes();
-           _recipeCache = await _recipeRepostorycs.GetRecipes();
+            _recipeCache = await _recipeRepostorycs.GetRecipes();
             FilterGridData();
         }
 
@@ -85,12 +85,13 @@ namespace RestaurantInventory.UI
         {
             RecipeType selectedItem = cmbRecipeFilter.SelectedItem as RecipeType;
 
-            if (selectedItem.Id == 0) {
+            if (selectedItem.Id == 0)
+            {
                 dgvIngredients.DataSource = _recipeCache;
             }
             else
             {
-                dgvIngredients.DataSource = _recipeCache.Where(r=>r.RecipeTypeId == selectedItem.Id).ToList();
+                dgvIngredients.DataSource = _recipeCache.Where(r => r.RecipeTypeId == selectedItem.Id).ToList();
             }
 
         }
@@ -101,13 +102,16 @@ namespace RestaurantInventory.UI
             picImage.SizeMode = PictureBoxSizeMode.StretchImage;
             ClearAllFields();
             await RefreshRecipeTypes();
-             RefreshRecipesCache();
+            RefreshRecipesCache();
             cmbRecipeFilter.SelectedIndexChanged += cmbTypeRecipe_SelectedIndexChanged;
             CustomizeGridAppearance();
         }
 
         private void btnAddRecipeType_Click(object sender, EventArgs e)
         {
+            // The service provider builds RecipeTypesForm and sends in its dependencies automatically:
+            // it checks what the form's constructor needs, creates those objects (e.g. the repository),
+            // and passes them in. This form doesn't create or send anything itself - it just asks.
             RecipeTypesForm recipeTypesForm = _serviceProvider.GetRequiredService<RecipeTypesForm>();
             //recipeTypesForm.FormClosed += OnRecipeTypeFormClosed;
             recipeTypesForm.FormClosed += (sender, e) => RefreshRecipeTypes();
@@ -136,7 +140,7 @@ namespace RestaurantInventory.UI
 
             dgvIngredients.AutoGenerateColumns = false;
 
-            DataGridViewColumn[] columns = new DataGridViewColumn[6];
+            DataGridViewColumn[] columns = new DataGridViewColumn[7];
             columns[0] = new DataGridViewTextBoxColumn() { DataPropertyName = "Id", Visible = false };
             columns[1] = new DataGridViewTextBoxColumn() { DataPropertyName = "Name", HeaderText = "Name" };
             columns[2] = new DataGridViewTextBoxColumn() { DataPropertyName = "Description", HeaderText = "Description" };
@@ -152,6 +156,13 @@ namespace RestaurantInventory.UI
             {
                 Text = "Delete",
                 Name = "DeleteBtn",
+                HeaderText = "",
+                UseColumnTextForButtonValue = true
+            }; 
+            columns[6] = new DataGridViewButtonColumn()
+            {
+                Text = "Ingredients",
+                Name = "IngredientsBtn",
                 HeaderText = "",
                 UseColumnTextForButtonValue = true
             };
@@ -229,6 +240,12 @@ namespace RestaurantInventory.UI
                     btnEditRecipe.Visible = true;
                     _recipeToEditId = clickedRecipe.Id;
                 }
+                else if (dgvIngredients.CurrentCell.OwningColumn.Name == "IngredientsBtn")
+                {
+                    RecipeIngredientsForm recipeTypesForm = _serviceProvider.GetRequiredService<RecipeIngredientsForm>();
+                    recipeTypesForm.RecipeId = clickedRecipe.Id;
+                    recipeTypesForm.ShowDialog();
+                }
             }
         }
 
@@ -279,6 +296,12 @@ namespace RestaurantInventory.UI
         {
             FilterGridData();
         }
+
+        //private void btnRecipeIngredients_Click(object sender, EventArgs e)
+        //{
+        //    RecipeIngredientsForm recipeTypesForm = _serviceProvider.GetRequiredService<RecipeIngredientsForm>();
+        //    recipeTypesForm.ShowDialog();
+        //}
         //private void OnRecipeTypeFormClosed(object? sender, FormClosedEventArgs e)
         //{
         //    RefreshRecipeTypes();

@@ -31,7 +31,7 @@
             lbRecipeType = new Label();
             txtNewTypeRecipe = new TextBox();
             btnAddRecipeTypes = new Button();
-            lstRecipeTypes = new ListBox();
+            lstRecipeTypesCustomBoxList = new RestaurantInventory.CustomUserControlers.CustomListBox();
             SuspendLayout();
             // 
             // lbRecipeType
@@ -60,20 +60,20 @@
             btnAddRecipeTypes.UseVisualStyleBackColor = true;
             btnAddRecipeTypes.Click += btnAddRecipeTypes_Click;
             // 
-            // lstRecipeTypes
+            // lstRecipeTypesCustomBoxList
             // 
-            lstRecipeTypes.FormattingEnabled = true;
-            lstRecipeTypes.Location = new Point(25, 89);
-            lstRecipeTypes.Name = "lstRecipeTypes";
-            lstRecipeTypes.Size = new Size(302, 128);
-            lstRecipeTypes.TabIndex = 3;
+            lstRecipeTypesCustomBoxList.Location = new Point(37, 74);
+            lstRecipeTypesCustomBoxList.Name = "lstRecipeTypesCustomBoxList";
+            lstRecipeTypesCustomBoxList.Size = new Size(325, 138);
+            lstRecipeTypesCustomBoxList.TabIndex = 4;
+            lstRecipeTypesCustomBoxList.Load += lstRecipeTypesCustomBoxList_Load;
             // 
             // RecipeTypesForm
             // 
             AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(349, 318);
-            Controls.Add(lstRecipeTypes);
+            Controls.Add(lstRecipeTypesCustomBoxList);
             Controls.Add(btnAddRecipeTypes);
             Controls.Add(txtNewTypeRecipe);
             Controls.Add(lbRecipeType);
@@ -91,6 +91,6 @@
         private Label lbRecipeType;
         private TextBox txtNewTypeRecipe;
         private Button btnAddRecipeTypes;
-        private ListBox lstRecipeTypes;
+        private CustomUserControlers.CustomListBox lstRecipeTypesCustomBoxList;
     }
 }

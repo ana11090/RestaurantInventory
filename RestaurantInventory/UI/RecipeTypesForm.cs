@@ -7,6 +7,8 @@ using System.Text;
 using System.Windows.Forms;
 using DataAccessLayer.Contracts;
 using DomainModel.Model;
+using RestaurantInventory.CustomUserControlers;
+using RestaurantInventory.ViewModels;
 
 namespace RestaurantInventory.UI
 {
@@ -32,8 +34,18 @@ namespace RestaurantInventory.UI
 
         private async Task RefreshTypeList()
         {
-            lstRecipeTypes.DataSource = await _recipeTypeRepostorycs.GetRecipeType();
-            lstRecipeTypes.DisplayMember = "Name";
+            //lstRecipeTypes.DataSource = await _recipeTypeRepostorycs.GetRecipeType();
+            //lstRecipeTypes.DisplayMember = "Name";
+
+            List < RecipeType > recipeTypes = await _recipeTypeRepostorycs.GetRecipeType();
+            List<ListBoxItemVM> recipes = new List <ListBoxItemVM>();
+            foreach(var recipe in recipeTypes)
+            {
+                recipes.Add(new ListBoxItemVM(recipe, recipe.Name));
+            }
+
+
+            lstRecipeTypesCustomBoxList.SetDataSource(recipes);
         }
 
         private async void btnAddRecipeTypes_Click(object sender, EventArgs e)
@@ -46,6 +58,11 @@ namespace RestaurantInventory.UI
 
             await _recipeTypeRepostorycs.AddRecipeType(newRecipeType);
             RefreshTypeList();
+        }
+
+        private void lstRecipeTypesCustomBoxList_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
