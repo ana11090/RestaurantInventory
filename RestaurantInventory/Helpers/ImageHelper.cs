@@ -13,7 +13,7 @@ namespace RestaurantInventory.Helpers
             get
             {
                 var executingAssemblyLocation = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                var imagePath = Path.Combine(executingAssemblyLocation, "Assets\\Images\\recipe_placeholder_image.png");
+                var imagePath = Path.Combine(executingAssemblyLocation, "Assets\\recipe_image_default.png");
                 return Image.FromFile(imagePath);
             }
         }

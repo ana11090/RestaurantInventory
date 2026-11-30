@@ -1,12 +1,13 @@
-﻿using System;
+﻿using Dapper;
+using DataAccessLayer.Contracts;
+using DomainModel.Model;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Text;
 using System.Data;
-using DomainModel.Model;
 using System.Data.SqlClient;
-using Dapper;
-using DataAccessLayer.Contracts;
+using System.Globalization;
+using System.Text;
 
 
 namespace DataAccessLayer
@@ -14,7 +15,13 @@ namespace DataAccessLayer
     public class IngredientsSqlRepository : IIngredientsRepositories
     {
         public event Action<string> OnError;
+        public event Action<string> OnSuccess;
 
+        private void SuccessfullyCompleted(string successMessage)
+        {
+            if (OnSuccess != null)
+                OnSuccess.Invoke(successMessage);
+        }
         public async Task AddIngredient(Ingredient ingredient )
         {
 
@@ -127,9 +134,7 @@ namespace DataAccessLayer
                 string errorMessage = "An error ocured while deleting the ingredient!";
                 Logger.LogError(errorMessage, ex);
                 ErrorOccured(errorMessage); 
-            }
-
-
+            } 
         }
 
         public async Task EditIngredient(Ingredient ingredient)
@@ -162,9 +167,36 @@ namespace DataAccessLayer
                 Logger.LogError(errorMessage, ex);
                 ErrorOccured(errorMessage);
                  
+            } 
+        }
+
+        public async Task UpdateAmounts(List<RecipeIngedient> recipeIngredients)
+        {
+            string query = "";
+            foreach (RecipeIngedient recipeIngredient in recipeIngredients)
+            {
+                string formattedAmount = recipeIngredient.IngredientAmount.ToString("0.00", CultureInfo.InvariantCulture);
+
+                query += $@"update Ingredients
+                             set
+                             Weight = Weight - {formattedAmount}
+                             where Id = {recipeIngredient.IngredientId} ";
             }
 
-
+            try
+            {
+                using (IDbConnection connection = new SqlConnection(ConnectionHelper.GetConnectionStringSettings))
+                {
+                    await connection.ExecuteAsync(query);
+                    SuccessfullyCompleted("Successfully completed!");
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMessage = "An error happened while updating ingredients.";
+                ErrorOccured(errorMessage);
+            }
         }
+
     }
 }

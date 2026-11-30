@@ -18,8 +18,10 @@ namespace RestaurantInventory.Services
         private List<RecipeType> _recipesType;
         private List<Recipe> _recipes;
         private List<RecipeIngedient> _recipeIngredients;
-        public List<Recipe> AvailableRecipes;
-        public List<Recipe> UnavailableRecipes;
+
+        public List<Recipe> AvailableRecipes = new List<Recipe>();
+        public List<Recipe> UnavailableRecipes = new List<Recipe>();
+
         public FoodManagerCache(IIngredientsRepositories ingredientsRepository,
             IRecipeRepostory recipesRepository, IRecipeIngredientsRepository recipeIngredientsRepository)
         {
@@ -91,6 +93,11 @@ namespace RestaurantInventory.Services
             return ingredientsToReturn;
         }
 
+        internal async Task PrepareFood(Recipe selectedRecipe)
+        {
+            List<RecipeIngedient> recipeIngredients = _recipeIngredients.Where(ri => ri.RecipeId == selectedRecipe.Id).ToList();
 
+            await _ingredientsRepository.UpdateAmounts(recipeIngredients);
+        }
     }
 }

@@ -6,13 +6,14 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Text;
 
 namespace DataAccessLayer.Repostitories
 {
     public class RecipeIngredientsRepository : IRecipeIngredientsRepository
     {
-        public event Action<string> OnError;
+        public event Action<string> OnError; 
         private void ErrorOccured(string errorMessage)
         {
             if (OnError != null)
@@ -117,5 +118,6 @@ namespace DataAccessLayer.Repostitories
                 return new List<RecipeIngedient>();
             }
         }
+
     }
 }

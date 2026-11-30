@@ -31,6 +31,7 @@ namespace RestaurantInventory.UI
 
         private async void FoodManagmentForm_Load(object sender, EventArgs e)
         {
+            picBoxRecipeImage.SizeMode = PictureBoxSizeMode.StretchImage; 
             await _foodManagerCache.RefreshData();
         }
 
@@ -58,6 +59,10 @@ namespace RestaurantInventory.UI
                 picBoxRecipeImage.Image = ImageHelper.ConvertFromDbImage(selectedRecipe.RecipeImage);
             else
                 picBoxRecipeImage.Image = ImageHelper.PlaceholderImage;
+
+            lbTotalCalories.Text = totalKcal.ToString();
+            lbTotalPice.Text = totalPrice.ToString();
+
         }
 
         private void AvailableBtn_Click(object sender, EventArgs e)
@@ -69,6 +74,10 @@ namespace RestaurantInventory.UI
                 dataSource.Add(item);
             }
             recipesLBX.SetDataSource(dataSource);
+
+            btnPrepareFood.Visible = true;
+            btnCreateShoppingList.Visible = false;
+
         }
 
         private void UnavailableBtn_Click(object sender, EventArgs e)
@@ -80,9 +89,18 @@ namespace RestaurantInventory.UI
                 dataSource.Add(item);
             }
             recipesLBX.SetDataSource(dataSource);
+
+            btnPrepareFood.Visible = false;
+            btnCreateShoppingList.Visible = true;
+
         }
 
+        private async void PrepareFoodBtn_Click(object sender, EventArgs e)
+        {
+            Recipe selectedRecipe = (Recipe)recipesLBX.SelectedItem.Item;
 
+            await _foodManagerCache.PrepareFood(selectedRecipe);
+        }
         private void leftPanel_Paint(object sender, PaintEventArgs e)
         {
 

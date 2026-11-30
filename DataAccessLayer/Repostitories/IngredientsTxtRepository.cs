@@ -8,9 +8,9 @@ using System.Text;
 namespace DataAccessLayer.Repostitories
 {
     public class IngredientsTxtRepository : IIngredientsRepositories
-    {
-
+    { 
         public event Action<string> OnError;
+        public event Action<string> OnSuccess;
         string _filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "IngredientsStorage.txt");
 
         public async Task AddIngredient(Ingredient ingredient)
@@ -114,6 +114,11 @@ namespace DataAccessLayer.Repostitories
                 .ToList();
 
             await File.WriteAllLinesAsync(_filePath, updated);
+        }
+
+        public Task UpdateAmounts(List<RecipeIngedient> recipeIngredients)
+        {
+            throw new NotImplementedException();
         }
     }
 }
