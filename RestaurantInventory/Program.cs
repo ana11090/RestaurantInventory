@@ -31,7 +31,7 @@ namespace RestaurantInventory
             ServiceCollection services = ConfigureServices();
             ServiceProvider serviceProvider = services.BuildServiceProvider();
 
-            var startForm = serviceProvider.GetRequiredService<FoodManagmentForm>();
+            var startForm = serviceProvider.GetRequiredService<HomeForm>();
             Application.Run(startForm);
         }
 
@@ -54,7 +54,12 @@ namespace RestaurantInventory
             services.AddTransient<RecipeTypesForm>();
             services.AddTransient<RecipeIngredientsForm>();
             services.AddTransient<FoodManagmentForm>();
+
             services.AddTransient<FoodManagerCache>();
+            services.AddSingleton<DesktopFileWatcher>();
+
+            services.AddTransient<HomeForm>(); 
+
             return services;
 
         }

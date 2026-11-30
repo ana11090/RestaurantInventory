@@ -17,6 +17,8 @@ namespace RestaurantInventory.UI
     {
         private readonly IServiceProvider _serviceProvider;
         FoodManagerCache _foodManagerCache;
+        public enum RecipeAvailability { Available, Unavailable };
+        DesktopFileWatcher _desktopFileWatcher;
         public FoodManagmentForm(IServiceProvider serviceProvider)
         {
             InitializeComponent();
@@ -25,14 +27,19 @@ namespace RestaurantInventory.UI
 
             _foodManagerCache = _serviceProvider.GetRequiredService<FoodManagerCache>();
             recipesLBX.OnSelectedItemChange += OnSelectedRecipeChanged;
-
-
+            _desktopFileWatcher = _serviceProvider.GetRequiredService<DesktopFileWatcher>();
+            _desktopFileWatcher.OnFileStatusChanged += OnFileStatusChanged;
         }
-
+        private void OnFileStatusChanged(bool fileExists)
+        {
+            //TODO: if file exists, show notification icon
+            //else, hide notification icon
+        }
         private async void FoodManagmentForm_Load(object sender, EventArgs e)
         {
             picBoxRecipeImage.SizeMode = PictureBoxSizeMode.StretchImage; 
             await _foodManagerCache.RefreshData();
+            RefreshRecipesLbx(RecipeAvailability.Available);
         }
 
         private void OnSelectedRecipeChanged(ListBoxItemVM selectedItem)
@@ -67,39 +74,120 @@ namespace RestaurantInventory.UI
 
         private void AvailableBtn_Click(object sender, EventArgs e)
         {
-            List<ListBoxItemVM> dataSource = new List<ListBoxItemVM>();
-            foreach (Recipe recipe in _foodManagerCache.AvailableRecipes)
-            {
-                ListBoxItemVM item = new ListBoxItemVM(recipe, recipe.RecipeName);
-                dataSource.Add(item);
-            }
-            recipesLBX.SetDataSource(dataSource);
-
-            btnPrepareFood.Visible = true;
-            btnCreateShoppingList.Visible = false;
-
+            RefreshRecipesLbx(RecipeAvailability.Available);
         }
 
         private void UnavailableBtn_Click(object sender, EventArgs e)
         {
+            RefreshRecipesLbx(RecipeAvailability.Unavailable);
+        }
+
+        //private void AvailableBtn_Click(object sender, EventArgs e)
+        //{
+        //    List<ListBoxItemVM> dataSource = new List<ListBoxItemVM>();
+        //    foreach (Recipe recipe in _foodManagerCache.AvailableRecipes)
+        //    {
+        //        ListBoxItemVM item = new ListBoxItemVM(recipe, recipe.RecipeName);
+        //        dataSource.Add(item);
+        //    }
+        //    recipesLBX.SetDataSource(dataSource);
+
+        //    btnPrepareFood.Visible = true;
+        //    btnCreateShoppingList.Visible = false;
+
+        //}
+
+        //private void UnavailableBtn_Click(object sender, EventArgs e)
+        //{
+        //    List<ListBoxItemVM> dataSource = new List<ListBoxItemVM>();
+        //    foreach (Recipe recipe in _foodManagerCache.UnavailableRecipes)
+        //    {
+        //        ListBoxItemVM item = new ListBoxItemVM(recipe, recipe.RecipeName);
+        //        dataSource.Add(item);
+        //    }
+        //    recipesLBX.SetDataSource(dataSource);
+
+        //    btnPrepareFood.Visible = false;
+        //    btnCreateShoppingList.Visible = true;
+
+        //}
+        private void RefreshRecipesLbx(RecipeAvailability recipeAvailability)
+        {
             List<ListBoxItemVM> dataSource = new List<ListBoxItemVM>();
-            foreach (Recipe recipe in _foodManagerCache.UnavailableRecipes)
+            List<Recipe> recipes = new List<Recipe>();
+            if (recipeAvailability == RecipeAvailability.Available)
+            {
+                recipes = _foodManagerCache.AvailableRecipes;
+                btnPrepareFood.Visible = true;
+                btnCreateShoppingList.Visible = false;
+            }
+            else if (recipeAvailability == RecipeAvailability.Unavailable)
+            {
+                recipes = _foodManagerCache.UnavailableRecipes;
+                btnPrepareFood.Visible = false;
+                btnCreateShoppingList.Visible = true;
+            }
+
+            foreach (Recipe recipe in recipes)
             {
                 ListBoxItemVM item = new ListBoxItemVM(recipe, recipe.RecipeName);
                 dataSource.Add(item);
             }
             recipesLBX.SetDataSource(dataSource);
-
-            btnPrepareFood.Visible = false;
-            btnCreateShoppingList.Visible = true;
-
         }
 
         private async void PrepareFoodBtn_Click(object sender, EventArgs e)
         {
+            if (recipesLBX.SelectedItem == null)
+                return;
+
             Recipe selectedRecipe = (Recipe)recipesLBX.SelectedItem.Item;
 
             await _foodManagerCache.PrepareFood(selectedRecipe);
+
+            await _foodManagerCache.RefreshData();
+            RefreshRecipesLbx(RecipeAvailability.Available);
+        }
+
+        private void CreateShoppingListBtn_Click(object sender, EventArgs e)
+        {
+            if (!_foodManagerCache.UnavailableRecipes.Any())
+            {
+                MessageBox.Show("There are no unavailable recipes!");
+                return;
+            }
+
+            string shoppingList = "";
+
+            foreach (Recipe recipe in _foodManagerCache.UnavailableRecipes)
+            {
+                shoppingList += $"Missing ingredients for {recipe.RecipeName}\n";
+
+                var recipeIngredients = _foodManagerCache.GetIngredients(recipe.Id);
+
+                foreach (var ingredient in recipeIngredients)
+                {
+                    if (ingredient.MissingAmount != 0)
+                        shoppingList += $"{ingredient.Name} {ingredient.MissingAmount}g \n";
+                }
+
+                shoppingList += "\n";
+            }
+
+            try
+            {
+                string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+                string filePath = Path.Combine(desktopPath, "ShoppingList.txt");
+
+                using (StreamWriter sw = new StreamWriter(filePath))
+                {
+                    sw.Write(shoppingList);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error while creating shopping list.");
+            }
         }
         private void leftPanel_Paint(object sender, PaintEventArgs e)
         {
