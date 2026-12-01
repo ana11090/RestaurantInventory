@@ -28,9 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomeForm));
             btnFridge = new Button();
             btnRecipe = new Button();
             btnFoodManager = new Button();
+            picBoxNotification = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)picBoxNotification).BeginInit();
             SuspendLayout();
             // 
             // btnFridge
@@ -63,11 +66,22 @@
             btnFoodManager.UseVisualStyleBackColor = true;
             btnFoodManager.Click += btnFoodManager_Click;
             // 
+            // picBoxNotification
+            // 
+            picBoxNotification.Image = (Image)resources.GetObject("picBoxNotification.Image");
+            picBoxNotification.Location = new Point(152, 248);
+            picBoxNotification.Name = "picBoxNotification";
+            picBoxNotification.Size = new Size(42, 35);
+            picBoxNotification.SizeMode = PictureBoxSizeMode.StretchImage;
+            picBoxNotification.TabIndex = 3;
+            picBoxNotification.TabStop = false;
+            // 
             // HomeForm
             // 
             AutoScaleDimensions = new SizeF(11F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(343, 293);
+            Controls.Add(picBoxNotification);
             Controls.Add(btnFoodManager);
             Controls.Add(btnRecipe);
             Controls.Add(btnFridge);
@@ -75,6 +89,8 @@
             Margin = new Padding(4);
             Name = "HomeForm";
             Text = "HomeForm";
+            Load += HomeForm_Load;
+            ((System.ComponentModel.ISupportInitialize)picBoxNotification).EndInit();
             ResumeLayout(false);
         }
 
@@ -83,5 +99,6 @@
         private Button btnFridge;
         private Button btnRecipe;
         private Button btnFoodManager;
+        private PictureBox picBoxNotification;
     }
 }

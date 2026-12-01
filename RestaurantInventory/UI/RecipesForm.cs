@@ -2,7 +2,9 @@
 using DataAccessLayer.CustomQueryResults;
 using DomainModel.Model;
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json.Linq;
 using RestaurantInventory.Helpers;
+using RestaurantInventory.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +13,7 @@ using System.Drawing;
 using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
+using Newtonsoft.Json.Linq;
 
 namespace RestaurantInventory.UI
 {
@@ -41,6 +44,9 @@ namespace RestaurantInventory.UI
 
             _recipeRepostorycs.OnError += OnErrorOcured;
 
+            lbPreparedRecipeCounter.Text = "Prepared recipes counter: " + DesktopFileWatcher.Instance.PreparedRecipeCounter.ToString();
+
+            ApplyStyles();
         }
 
         private void OnErrorOcured(string message)
@@ -158,7 +164,7 @@ namespace RestaurantInventory.UI
                 Name = "DeleteBtn",
                 HeaderText = "",
                 UseColumnTextForButtonValue = true
-            }; 
+            };
             columns[6] = new DataGridViewButtonColumn()
             {
                 Text = "Ingredients",
@@ -295,6 +301,52 @@ namespace RestaurantInventory.UI
         private void cmbTypeRecipe_SelectedIndexChanged(object sender, EventArgs e)
         {
             FilterGridData();
+        }
+
+        private void ApplyStyles(int? theme = 1)
+        {
+            JObject themeConfig = ThemeManager.LoadThemeConfig(theme);
+            if (themeConfig == null)
+                return;
+
+            string primaryBgr = (string)themeConfig["primaryBgr"];
+            string secondaryBgr = (string)themeConfig["secondaryBgr"];
+            string primaryFgr = (string)themeConfig["primaryFgr"];
+
+            BackColor = ColorTranslator.FromHtml(primaryBgr);
+
+            lbName.BackColor = ColorTranslator.FromHtml(secondaryBgr);
+            lbType.BackColor = ColorTranslator.FromHtml(secondaryBgr);
+            lbDescription.BackColor = ColorTranslator.FromHtml(secondaryBgr);
+            lbImage.BackColor = ColorTranslator.FromHtml(secondaryBgr);
+
+            lbName.ForeColor = ColorTranslator.FromHtml(primaryFgr);
+            lbType.ForeColor = ColorTranslator.FromHtml(primaryFgr);
+            lbDescription.ForeColor = ColorTranslator.FromHtml(primaryFgr);
+            lbImage.ForeColor = ColorTranslator.FromHtml(primaryFgr);
+            lbPreparedRecipeCounter.ForeColor = ColorTranslator.FromHtml(primaryFgr);
+
+            btnAddRecipe.BackColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnBgr"]);
+            btnEditRecipe.BackColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnBgr"]);
+            btnAddRecipeType.BackColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnBgr"]);
+            btnRecipeIngredients.BackColor = ColorTranslator.FromHtml((string)themeConfig["tertiaryBtnBgr"]);
+            btnClearAllFields.BackColor = ColorTranslator.FromHtml((string)themeConfig["secondaryBtnBgr"]);
+
+            btnAddRecipe.ForeColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnFgr"]);
+            btnEditRecipe.ForeColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnFgr"]);
+            btnAddRecipeType.ForeColor = ColorTranslator.FromHtml((string)themeConfig["primaryBtnFgr"]);
+            btnRecipeIngredients.ForeColor = ColorTranslator.FromHtml((string)themeConfig["tertiaryBtnFgr"]);
+            btnClearAllFields.ForeColor = ColorTranslator.FromHtml((string)themeConfig["secondaryBtnFgr"]);
+        }
+
+        private void btnTheme2_Click(object sender, EventArgs e)
+        {
+            ApplyStyles(2);
+        }
+
+        private void btnTheme1_Click(object sender, EventArgs e)
+        {
+            ApplyStyles(1);
         }
 
         //private void btnRecipeIngredients_Click(object sender, EventArgs e)

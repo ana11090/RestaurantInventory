@@ -43,6 +43,9 @@
             btnClearAllFields = new Button();
             btnAddRecipeType = new Button();
             btnEditRecipe = new Button();
+            lbPreparedRecipeCounter = new Label();
+            btnTheme1 = new Button();
+            btnTheme2 = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvIngredients).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picImage).BeginInit();
             SuspendLayout();
@@ -105,7 +108,7 @@
             cmbRecipeFilter.Location = new Point(9, 22);
             cmbRecipeFilter.Margin = new Padding(2, 3, 2, 3);
             cmbRecipeFilter.Name = "cmbRecipeFilter";
-            cmbRecipeFilter.Size = new Size(653, 36);
+            cmbRecipeFilter.Size = new Size(430, 36);
             cmbRecipeFilter.TabIndex = 5;
             // 
             // cmbTypeRecipe
@@ -192,11 +195,45 @@
             btnEditRecipe.UseVisualStyleBackColor = true;
             btnEditRecipe.Click += btnEditRecipe_Click;
             // 
+            // lbPreparedRecipeCounter
+            // 
+            lbPreparedRecipeCounter.AutoSize = true;
+            lbPreparedRecipeCounter.Location = new Point(806, 25);
+            lbPreparedRecipeCounter.Name = "lbPreparedRecipeCounter";
+            lbPreparedRecipeCounter.Size = new Size(65, 28);
+            lbPreparedRecipeCounter.TabIndex = 15;
+            lbPreparedRecipeCounter.Text = "label1";
+            // 
+            // btnTheme1
+            // 
+            btnTheme1.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnTheme1.Location = new Point(458, 22);
+            btnTheme1.Name = "btnTheme1";
+            btnTheme1.Size = new Size(94, 29);
+            btnTheme1.TabIndex = 16;
+            btnTheme1.Text = "Theme 1";
+            btnTheme1.UseVisualStyleBackColor = true;
+            btnTheme1.Click += btnTheme1_Click;
+            // 
+            // btnTheme2
+            // 
+            btnTheme2.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnTheme2.Location = new Point(568, 25);
+            btnTheme2.Name = "btnTheme2";
+            btnTheme2.Size = new Size(94, 29);
+            btnTheme2.TabIndex = 17;
+            btnTheme2.Text = "Theme 2";
+            btnTheme2.UseVisualStyleBackColor = true;
+            btnTheme2.Click += btnTheme2_Click;
+            // 
             // RecipesForm
             // 
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1056, 556);
+            Controls.Add(btnTheme2);
+            Controls.Add(btnTheme1);
+            Controls.Add(lbPreparedRecipeCounter);
             Controls.Add(btnEditRecipe);
             Controls.Add(btnAddRecipeType);
             Controls.Add(btnClearAllFields);
@@ -240,5 +277,8 @@
         private Button btnClearAllFields;
         private Button btnAddRecipeType;
         private Button btnEditRecipe;
+        private Label lbPreparedRecipeCounter;
+        private Button btnTheme1;
+        private Button btnTheme2;
     }
 }

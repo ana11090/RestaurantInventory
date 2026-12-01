@@ -6,47 +6,63 @@ using System.Text;
 namespace RestaurantInventory.Services
 {
     public class DesktopFileWatcher
-    { 
-            private static volatile DesktopFileWatcher _instance;
-            private static readonly object _lock = new object();
-            private BackgroundWorker _fileCheckWorker;
-            public event Action<bool> OnFileStatusChanged;
-            public static DesktopFileWatcher Instance
+    {
+        private static volatile DesktopFileWatcher _instance;
+        private static readonly object _lock = new object();
+        public static bool CurrentFileStatus { get; set; }
+
+        private BackgroundWorker _fileCheckWorker;
+        public event Action<bool> OnFileStatusChanged;
+        public int PreparedRecipeCounter { get; set; }
+        public static DesktopFileWatcher Instance
+        {
+            get
             {
-                get
+                if (_instance == null)
                 {
-                    if (_instance == null)
+                    lock (_lock)
                     {
-                        lock (_lock)
+                        if (_instance == null)
                         {
-                            if (_instance == null)
-                            {
-                                _instance = new DesktopFileWatcher();
-                            }
+                            _instance = new DesktopFileWatcher();
                         }
                     }
-
-                    return _instance;
                 }
-            }
-            private DesktopFileWatcher()
-            {
-                _fileCheckWorker = new BackgroundWorker();
-                _fileCheckWorker.DoWork += FileCheckWorker_DoWork;
-                _fileCheckWorker.RunWorkerAsync();
-            }
 
-            private void FileCheckWorker_DoWork(object? sender, DoWorkEventArgs e)
-            {
-                string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                string filePath = Path.Combine(desktopPath, "ShoppingList.txt");
-
-                while (true)
-                {
-                    bool fileExists = File.Exists(filePath);
-                    //TODO: send notification about file status
-                    Thread.Sleep(5000);
-                }
+                return _instance;
             }
         }
+
+        private DesktopFileWatcher()
+        {
+            _fileCheckWorker = new BackgroundWorker();
+            _fileCheckWorker.DoWork += FileCheckWorker_DoWork;
+            _fileCheckWorker.RunWorkerAsync();
+        }
+
+        private void FileCheckWorker_DoWork(object? sender, DoWorkEventArgs e)
+        {
+            string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+            string filePath = Path.Combine(desktopPath, "ShoppingList.txt");
+
+            CurrentFileStatus = false;
+
+            while (true)
+            {
+                bool fileExists = File.Exists(filePath);
+                if (CurrentFileStatus != fileExists)
+                {
+                    FileStatusChanged(fileExists);
+                    CurrentFileStatus = fileExists;
+                }
+                Thread.Sleep(1000);
+            }
+        }
+
+        private void FileStatusChanged(bool fileExists)
+        {
+            if (OnFileStatusChanged != null)
+                OnFileStatusChanged.Invoke(fileExists);
+        }
     }
+}

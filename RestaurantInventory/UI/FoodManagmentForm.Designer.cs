@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             leftPanel = new Panel();
             recipesLBX = new RestaurantInventory.CustomUserControlers.CustomListBox();
             btnPrepareFood = new Button();
@@ -35,6 +36,8 @@
             btnUnavaliable = new Button();
             btnAvailiable = new Button();
             rightPanel = new Panel();
+            picBoxNotification = new PictureBox();
+            txtDescription = new RichTextBox();
             picBoxRecipeImage = new PictureBox();
             lbTotalPice = new Label();
             lbTotalCalories = new Label();
@@ -42,9 +45,10 @@
             label1 = new Label();
             lbIngredients = new Label();
             customListBoxIngredients = new RestaurantInventory.CustomUserControlers.CustomListBox();
-            txtDescription = new RichTextBox();
+            toolTipNotification = new ToolTip(components);
             leftPanel.SuspendLayout();
             rightPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picBoxNotification).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picBoxRecipeImage).BeginInit();
             SuspendLayout();
             // 
@@ -78,6 +82,7 @@
             btnPrepareFood.TabIndex = 3;
             btnPrepareFood.Text = "Prepare Food";
             btnPrepareFood.UseVisualStyleBackColor = true;
+            btnPrepareFood.Click += PrepareFoodBtn_Click;
             // 
             // btnCreateShoppingList
             // 
@@ -87,6 +92,7 @@
             btnCreateShoppingList.TabIndex = 2;
             btnCreateShoppingList.Text = "Create shopping list";
             btnCreateShoppingList.UseVisualStyleBackColor = true;
+            btnCreateShoppingList.Click += CreateShoppingListBtn_Click;
             // 
             // btnUnavaliable
             // 
@@ -110,6 +116,7 @@
             // 
             // rightPanel
             // 
+            rightPanel.Controls.Add(picBoxNotification);
             rightPanel.Controls.Add(txtDescription);
             rightPanel.Controls.Add(picBoxRecipeImage);
             rightPanel.Controls.Add(lbTotalPice);
@@ -124,6 +131,27 @@
             rightPanel.Size = new Size(571, 413);
             rightPanel.TabIndex = 1;
             rightPanel.Paint += rightPanel_Paint;
+            // 
+            // picBoxNotification
+            // 
+            picBoxNotification.Image = Properties.Resources.NotificationIcon;
+            picBoxNotification.Location = new Point(278, 15);
+            picBoxNotification.Name = "picBoxNotification";
+            picBoxNotification.Size = new Size(31, 29);
+            picBoxNotification.SizeMode = PictureBoxSizeMode.StretchImage;
+            picBoxNotification.TabIndex = 9;
+            picBoxNotification.TabStop = false;
+            picBoxNotification.Click += picBoxNotification_Click;
+            picBoxNotification.MouseEnter += picBoxNotification_MouseEnter;
+            picBoxNotification.MouseLeave += picBoxNotification_MouseLeave;
+            // 
+            // txtDescription
+            // 
+            txtDescription.Location = new Point(22, 217);
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(287, 184);
+            txtDescription.TabIndex = 8;
+            txtDescription.Text = "";
             // 
             // picBoxRecipeImage
             // 
@@ -185,14 +213,6 @@
             customListBoxIngredients.Size = new Size(287, 161);
             customListBoxIngredients.TabIndex = 0;
             // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(22, 217);
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(287, 184);
-            txtDescription.TabIndex = 8;
-            txtDescription.Text = "";
-            // 
             // FoodManagmentForm
             // 
             AutoScaleDimensions = new SizeF(11F, 22F);
@@ -208,6 +228,7 @@
             leftPanel.ResumeLayout(false);
             rightPanel.ResumeLayout(false);
             rightPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picBoxNotification).EndInit();
             ((System.ComponentModel.ISupportInitialize)picBoxRecipeImage).EndInit();
             ResumeLayout(false);
         }
@@ -229,5 +250,7 @@
         private Label lbTotalPice;
         private Label lbTotalCalories;
         private RichTextBox txtDescription;
+        private PictureBox picBoxNotification;
+        private ToolTip toolTipNotification;
     }
 }

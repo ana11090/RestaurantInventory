@@ -54,9 +54,10 @@ namespace RestaurantInventory
             services.AddTransient<RecipeTypesForm>();
             services.AddTransient<RecipeIngredientsForm>();
             services.AddTransient<FoodManagmentForm>();
+            services.AddTransient<SecretForm>();
 
             services.AddTransient<FoodManagerCache>();
-            services.AddSingleton<DesktopFileWatcher>();
+            services.AddSingleton(DesktopFileWatcher.Instance);
 
             services.AddTransient<HomeForm>(); 
 

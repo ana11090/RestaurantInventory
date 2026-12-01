@@ -10,15 +10,17 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using RestaurantInventory.Services;
 
 namespace RestaurantInventory.UI
 {
     public partial class FoodManagmentForm : Form
     {
         private readonly IServiceProvider _serviceProvider;
+        DesktopFileWatcher _desktopFileWatcher;
         FoodManagerCache _foodManagerCache;
         public enum RecipeAvailability { Available, Unavailable };
-        DesktopFileWatcher _desktopFileWatcher;
+
         public FoodManagmentForm(IServiceProvider serviceProvider)
         {
             InitializeComponent();
@@ -29,15 +31,30 @@ namespace RestaurantInventory.UI
             recipesLBX.OnSelectedItemChange += OnSelectedRecipeChanged;
             _desktopFileWatcher = _serviceProvider.GetRequiredService<DesktopFileWatcher>();
             _desktopFileWatcher.OnFileStatusChanged += OnFileStatusChanged;
+
+            picBoxNotification.Visible = DesktopFileWatcher.CurrentFileStatus;
+
+            picBoxNotification.Visible = false;
         }
+
         private void OnFileStatusChanged(bool fileExists)
         {
-            //TODO: if file exists, show notification icon
-            //else, hide notification icon
+            if (this.IsHandleCreated)
+            {
+                Invoke(new Action(() =>
+                {
+                    // if (fileExists)
+                    //    picBoxNotification.Visible = true;
+                    // else
+                    //    picBoxNotification.Visible = false;  
+                    picBoxNotification.Visible = fileExists;
+                }));
+            }
+
         }
         private async void FoodManagmentForm_Load(object sender, EventArgs e)
         {
-            picBoxRecipeImage.SizeMode = PictureBoxSizeMode.StretchImage; 
+            picBoxRecipeImage.SizeMode = PictureBoxSizeMode.StretchImage;
             await _foodManagerCache.RefreshData();
             RefreshRecipesLbx(RecipeAvailability.Available);
         }
@@ -147,6 +164,8 @@ namespace RestaurantInventory.UI
 
             await _foodManagerCache.RefreshData();
             RefreshRecipesLbx(RecipeAvailability.Available);
+            DesktopFileWatcher.Instance.PreparedRecipeCounter++;
+
         }
 
         private void CreateShoppingListBtn_Click(object sender, EventArgs e)
@@ -198,6 +217,21 @@ namespace RestaurantInventory.UI
         {
 
         }
-         
+
+        private void picBoxNotification_MouseEnter(object sender, EventArgs e)
+        {
+            toolTipNotification.Show("You need to shop for ingredients!", picBoxNotification, 0, 0);
+        }
+
+        private void picBoxNotification_MouseLeave(object sender, EventArgs e)
+        {
+            toolTipNotification.Hide(picBoxNotification);
+
+        }
+
+        private void picBoxNotification_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
